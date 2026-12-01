@@ -275,11 +275,11 @@
             {% if hide_results %}
             {{ empty_state('eye-off', 'Results are hidden', 'They will appear once the poll is closed.') }}
             {% elif summary_rows %}
-            <div class="overflow-x-auto -mx-6 border-y border-base-200">
+            <div class="overflow-auto max-h-[70vh] -mx-6 border-y border-base-200">
                 <table class="table table-sm align-middle">
-                    <thead>
+                    <thead class="sticky top-0 z-20 bg-base-100">
                         <tr class="bg-base-200/40">
-                            <th class="ps-6 align-middle">Participant</th>
+                            <th class="sticky left-0 z-30 ps-6 align-middle bg-[color-mix(in_oklch,var(--color-base-200)_40%,var(--color-base-100))] shadow-[1px_0_0_var(--color-base-300)]">Participant</th>
                             {% for opt in options %}
                             <th class="text-center align-middle px-3">
                                 <div class="inline-flex items-center justify-center gap-1 text-sm whitespace-nowrap">
@@ -290,7 +290,7 @@
                             {% endfor %}
                         </tr>
                         <tr class="text-xs text-base-content/60 border-b border-base-300">
-                            <th class="ps-6 font-normal align-middle">Totals</th>
+                            <th class="sticky left-0 z-30 ps-6 font-normal align-middle bg-base-100 shadow-[1px_0_0_var(--color-base-300)]">Totals</th>
                             {% for opt in options %}
                             {% set t = summary_tallies.get(opt.id) %}
                             {% set yes = t.yes if t else 0 %}
@@ -321,8 +321,8 @@
                     </thead>
                     <tbody>
                         {% for row in summary_rows %}
-                        <tr class="hover:bg-base-200/30 transition-colors">
-                            <td class="ps-6 py-3 align-middle">
+                        <tr class="group hover:bg-base-200/30 transition-colors">
+                            <td class="sticky left-0 z-10 ps-6 py-3 align-middle bg-base-100 group-hover:bg-[color-mix(in_oklch,var(--color-base-200)_30%,var(--color-base-100))] transition-colors shadow-[1px_0_0_var(--color-base-300)]">
                                 <div class="font-medium">
                                     {% if row.user %}{{ row.user }}{% else %}<span class="text-base-content/55">Anonymous</span>{% endif %}
                                 </div>
