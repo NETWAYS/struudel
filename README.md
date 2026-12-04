@@ -25,7 +25,9 @@ are required to run it:
   to authenticate every end user. Anonymous access is never granted.
 - **SCIM v2 outbound provisioning** from that provider (or any SCIM-capable
   directory) pushing to Struudel's `/scim/v2` endpoint. Groups exist only via
-  SCIM — without it, polls cannot target groups.
+  SCIM — without it, polls cannot target groups. A SCIM `DELETE` of a user
+  deletes the user together with the polls they own, like the admin
+  "Delete user" action.
 
 To run the bundled stack you additionally need **Docker** and **Docker Compose v2**.
 PostgreSQL 17 and Redis 7 are pinned in `compose.yaml`; the app runs on Python 3.13.
