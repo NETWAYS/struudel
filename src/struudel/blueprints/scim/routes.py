@@ -220,9 +220,9 @@ def user_patch(user_id: str) -> Response:
 def user_delete(user_id: str) -> Response:
     uid = _parse_id(user_id)
     with SessionLocal() as db:
-        deactivated = user_service.deactivate_user(db, user_id=uid)
-    if not deactivated:
-        return scim_error(404, "User not found or already inactive")
+        deleted = user_service.delete_user_and_artifacts(db, user_id=uid)
+    if not deleted:
+        return scim_error(404, "User not found")
     return Response(status=204, mimetype=SCIM_CONTENT_TYPE)
 
 
